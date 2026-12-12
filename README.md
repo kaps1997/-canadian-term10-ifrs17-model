@@ -1,5 +1,7 @@
 # Canadian Term 10 Cash Flow & IFRS 17 Valuation Engine
 
+https://canadian-ifrs17-engine.streamlit.app/
+
 An end-to-end actuarial cash flow projection and IFRS 17 General Measurement Model (GMM) valuation engine for a 1,000-policy synthetic Canadian Term 10 Renewable life insurance portfolio, built in **Python** and audited against a formula-driven **Excel** benchmark.
 
 ## Project Highlights
