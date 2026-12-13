@@ -38,3 +38,9 @@ Simulates a Year 1 actual claims experience variance (`-15%`) alongside a perman
 ## Files in This Repository
 * `Term10_IFRS17_Audit_Model.xlsx` — Single-policy 240-month Excel benchmark (`Projection` & `Mortality` tabs + Net Cash Flow chart).
 * `Term10_IFRS17_Portfolio_Engine.ipynb` — Python Colab notebook covering single-policy reconciliation, 1,000-policy valuation, stress testing, and Year 1 CSM roll-forward.
+
+* ## SQL Actuarial Data Warehouse & Experience Study (`Actuarial_SQL_Data_Warehouse.ipynb`)
+Built a 4-table relational SQLite database (`raw_policies`, `clean_policies`, `ifrs17_valuation`, `experience_history`) linked directly to the 1,500-policy IFRS 17 portfolio to mirror a real-world insurer data pipeline:
+* **Pre-Valuation Data Audit (`GROUP BY`, `HAVING`, `IS NULL`):** Flagged 4 duplicate Policy IDs, 6 missing smoker codes, and 3 corrupted age/face-amount records before valuation.
+* **Actual-to-Expected (A/E) Experience Studies (`INNER JOIN`, `CASE WHEN`):** Verified Term 10 renewal shock lapses (**59.8% actual vs. 60.0% expected** in Year 10) and isolated underpriced Term 10 Smokers (**125.8% A/E mortality; 92.9% onerous**, driving 78% of Term 10 Day-1 losses).
+* **IFRS 17 Annual Cohorting & Risk Concentration (CTEs & Window Functions):** Used `WITH`, `SUM() OVER (PARTITION BY)`, and `ROW_NUMBER()` to report annual issue-year cohorts (2021–2025) and identify that the top 5 Term 10 older-smoker policies (0.5% of the block) drive **13.1% ($51.4k)** of total Term 10 Day-1 losses.
